@@ -36,9 +36,31 @@ Enter a course ID, and it immediately gives you the percent-encoded target_link_
 
 _If you also fill in a sample enrollment ID (and optionally override the issuer for testing against your ngrok mock), it additionally generates the complete, ready-to-paste test launch URL, saving you from reconstructing that long string by hand every time you test a different course._
 
+The generated URL would be of the form
+```
+https://ourdomain.org/local/swayamplus/launch.php?iss=https%3A%2F%2Four-ngrok-url.ngrok-free.dev%2Foidc&swayamEnrollmentId=mock-enrollment-999&target_link_uri=https%3A%2F%2Fourdomain.org%2Fcourse%2Fview.php%3Fid%3D165
+```
+for a ngrok test, for our `course_id`=`165` and `swayamEnrollmentId`=`mock-enrollment-999`.
 
+### New users are dropped in `Profile` page
 
+This is a long-standing Moodle core limitation, documented in Moodle's own tracker (MDL-61591) — when a new account's profile isn't fully set up on first login, after the user saves the mandatory-fields form, Moodle redirects them to their own profile page instead of honoring `$SESSION->wantsurl`. This isn't something your plugin caused, and it isn't fixable by changing anything in `launch.php` or `observer.php` - enrolment already succeeded correctly before the browser lands anywhere, so functionally nothing is broken, it's purely a navigation/UX gap on first-time signups only. Returning learners who've already completed their profile won't hit this at all.
 
+**Workaround**:
+
+1. Go to any page where you can add a block sitewide — the Front Page is the standard choice. Turn editing on.
+2. Add a block → HTML. (This is called a [Text Block](https://docs.moodle.org/502/en/Text_block) in Moodle 5.x)
+3. Give it a title (e.g. "Continue learning") and content — something like a large, bold link:
+```
+   <p style="text-align:center;">
+     <a href="https://devel2.srisathyasaividyavahini.org/my/courses.php"
+        style="font-size:1.4em; font-weight:bold; display:inline-block; padding:10px 20px;">
+       → Go to My Courses
+     </a>
+   </p>
+```
+4. On that block's own settings (gear icon → Configure), under "Where this block appears" → Page contexts, set it to "Display throughout the entire site." Save.
+5. Now navigate to any user's profile page — your own is fine. The block should appear there too (since you just made it sitewide). Open that same block's settings again, and this time change "Display on page types" to "Only user profile pages." Save.
 
 
 

@@ -18,6 +18,16 @@ if ($iss !== 'https://swayamplus.education.gov.in/oidc') {
 ```
 has to be implemented for the correct issuer URL - which is currently hard-coded for testing.
 
+### Discovery does not populate the endpoints automatically
+If Discovery does not populate the endpoints automatically when the OAuth2 service is added, as was happening with the test python mock server, we need to manually configure the endpoints, following https://docs.moodle.org/405/en/OAuth_2_services , as:
+```
+authorization_endpoint = https://our-ngrok-url.ngrok-free.dev/oidc/auth
+token_endpoint = https://our-ngrok-url.ngrok-free.dev/oidc/token
+userinfo_endpoint = https://our-ngrok-url.ngrok-free.dev/oidc/me
+jwks_uri = https://our-ngrok-url.ngrok-free.dev/oidc/jwks
+```
+and Base URL seems to be `https://our-ngrok-url.ngrok-free.dev/oidc` for our test code.
+
 ## Various features and nuances of the codebase
 
 ### The use of `get_string`

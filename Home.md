@@ -27,7 +27,17 @@ The use of `get_string` - pulling labels from the lang file instead of hardcodin
 * On failure, the attempt is recorded in a new local_swayamplus_pushqueue table instead of being dropped.
 * A new lightweight task, running every 5 minutes, pulls due rows and retries them, doubling the wait each time it fails again — capped at 6 hours so a prolonged outage doesn't stretch retries out indefinitely, while still eventually recovering once SWAYAM+ comes back.
 * A 401 on any attempt clears the cached bearer token, so the next retry doesn't keep hammering the API with a token that's actually the problem.
-* One thing worth deciding, not implemented here: right now a row retries forever (capped at a 6-hour interval) with no ceiling. That's probably correct behaviour — eventual consistency once the API recovers — but if you want visibility into a queue that's been stuck for, say, a week, you may want an admin-facing report page or an alert (e.g. a check in sync_roster's nightly run that mtraces a warning if any queue row's attempts exceeds some threshold). Not urgent, but worth having on your list before this runs unattended for months.
+* One thing worth deciding, not implemented here: right now a row retries forever (capped at a 6-hour interval) with no ceiling. That's probably correct behaviour — eventual consistency once the API recovers — but if you want visibility into a queue that's been stuck for, say, a week, you may want an admin-facing report page or an alert (e.g. a check in `sync_roster`'s nightly run that mtraces a warning if any queue row's attempts exceeds some threshold). Not urgent, but worth having on your list before this runs unattended for months.
+
+### URL generation
+A URL generation tool is at Site administration → Local plugins → Swayam Plus URL builder.
+
+Enter a course ID, and it immediately gives you the percent-encoded target_link_uri to hand to the SWAYAM+ team. 
+
+_If you also fill in a sample enrollment ID (and optionally override the issuer for testing against your ngrok mock), it additionally generates the complete, ready-to-paste test launch URL, saving you from reconstructing that long string by hand every time you test a different course._
+
+
+
 
 
 

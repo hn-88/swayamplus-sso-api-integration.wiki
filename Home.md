@@ -26,7 +26,7 @@ token_endpoint = https://our-ngrok-url.ngrok-free.dev/oidc/token
 userinfo_endpoint = https://our-ngrok-url.ngrok-free.dev/oidc/me
 jwks_uri = https://our-ngrok-url.ngrok-free.dev/oidc/jwks
 ```
-and Base URL seems to be `https://our-ngrok-url.ngrok-free.dev/oidc` for our test code.
+and Base URL seems to be `https://our-ngrok-url.ngrok-free.dev/oidc` for our test code, but should be replaced with the actual URL of  `https://swayamplus.api-server.com` for the actual Swayam Plus API server.
 
 ## Various features and nuances of the codebase
 

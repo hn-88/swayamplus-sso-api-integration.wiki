@@ -9,6 +9,15 @@ Site administration → Development → Purge caches, or
 
 An **OAuth 2 service must exist in Site administration → Server → OAuth 2 services**, and its ID must match whatever you set in your plugin's oauth_issuer_id setting (default is '1', which is unlikely to be correct.)
 
+### Invalid request error
+The most probable cause for such an error would be in `launch.php`, where the check
+```
+if ($iss !== 'https://swayamplus.education.gov.in/oidc') {
+    throw new moodle_exception('invalidrequest', 'error');
+}
+```
+has to be implemented for the correct issuer URL - which is currently hard-coded for testing.
+
 ## Various features and nuances of the codebase
 
 ### The use of `get_string`
